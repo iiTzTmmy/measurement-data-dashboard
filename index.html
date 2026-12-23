@@ -734,7 +734,7 @@
     <h1>测量数据看板</h1>
     <p class="hero-sub">
       每个坐标行含多个测量点 · 自动统计
-      <strong>最大值</strong> / <strong>最小值</strong> / <strong>误差范围</strong>
+      <strong>最大值</strong> / <strong>最小值</strong> / <strong>误差范围</strong> · 数据仅在当前页面暂存，离开前请导出
     </p>
   </header>
 
@@ -857,6 +857,8 @@ const state = {
   undoStack: [],
   redoStack: []
 };
+window.addEventListener("beforeunload", e => { if (state.datasets.length) { e.preventDefault(); e.returnValue = ""; } });
+
 
 /* ================= 工具 ================= */
 const escapeHtml = s => String(s).replace(/[&<>"']/g, c => (
